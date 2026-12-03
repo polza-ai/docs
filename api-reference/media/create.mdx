@@ -35,7 +35,7 @@ curl -X POST "https://polza.ai/api/v1/media" \
   -H "Authorization: Bearer <POLZA_AI_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "seedream-3",
+    "model": "bytedance/seedream-4",
     "input": {
       "prompt": "Сделай изображение ярче и добавь закат на фоне",
       "images": [
@@ -52,7 +52,7 @@ curl -X POST "https://polza.ai/api/v1/media" \
 
 ```json
 {
-  "model": "gpt-image-1",
+  "model": "openai/gpt-image-1.5",
   "input": {
     "prompt": "Объедини эти изображения в коллаж",
     "images": [

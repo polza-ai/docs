@@ -290,7 +290,7 @@ async def judge_async(query: str, candidates: list[str], top_n: int = 3) -> list
             f"{BASE}/chat/completions",
             headers={"Authorization": f"Bearer {KEY}"},
             json={
-                "model": "google/gemini-2.5-flash",
+                "model": "google/gemini-3.5-flash",
                 "messages": [{"role": "user", "content": prompt}],
                 "max_tokens": 300,
                 "temperature": 0,
@@ -371,12 +371,12 @@ matches = retrieve_with_filter(query_vec, CHUNKS, doc_vecs, section="Введе�
 def multi_query_expand(query: str) -> list[str]:
     """Просим LLM сгенерировать 3 переформулировки запроса."""
     resp = client.chat.completions.create(
-        model="google/gemini-2.5-flash",
+        model="google/gemini-3.5-flash",
         messages=[{
             "role": "user",
             "content": (
                 f"Переформулируй вопрос 3 разными способами, сохраняя смысл. "
-                f"Верни JSON-массив строк: ["...", "...", "..."]\n\n"
+                f'Верни JSON-массив строк: ["...", "...", "..."]\n\n'
                 f"Вопрос: {query}"
             ),
         }],
@@ -570,7 +570,7 @@ chunks = splitter.split_text(long_doc)
   </Accordion>
 
   <Accordion title="Judge выдаёт невалидный JSON или текст с пояснениями">
-    `google/gemini-2.5-flash` часто оборачивает JSON в ``` ```json ... ``` ```. Решения:
+    `google/gemini-3.5-flash` часто оборачивает JSON в ``` ```json ... ``` ```. Решения:
     * Переключиться на `deepseek/deepseek-v4-flash-0731` — возвращает чистый JSON без обёрток (рекомендуется, см. шаг 3 выше)
     * Regex strip (см. `judge_rerank` выше) — fallback для Gemini
     * `response_format={"type": "json_object"}` работает только для Gemini через Polza. Claude этот параметр игнорирует

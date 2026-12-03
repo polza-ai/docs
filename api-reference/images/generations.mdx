@@ -13,7 +13,7 @@ OpenAI-совместимый эндпоинт для генерации изо�
 </Info>
 
 <Note>
-Этот эндпоинт доступен по пути `/v2/images/generations`. При использовании OpenAI SDK с `base_url="https://polza.ai/api/v1"` запросы автоматически направляются на правильный путь.
+Этот эндпоинт доступен только по пути `/v2/images/generations`. При использовании OpenAI SDK указывайте `base_url="https://polza.ai/api/v2"` — запросы на `/api/v1/images/generations` обрабатываются устаревшим контроллером и возвращают `{ requestId }` вместо OpenAI-совместимого ответа.
 </Note>
 
 ## Параметры
@@ -22,7 +22,7 @@ OpenAI-совместимый эндпоинт для генерации изо�
 
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `model` | string | Модель для генерации (например, gpt-image-1, dall-e-3) |
+| `model` | string | Модель для генерации (например, `openai/gpt-image-1.5`, `openai/gpt-5.4-image-2`) |
 | `prompt` | string | Текстовое описание изображения |
 
 ### Опциональные
@@ -71,7 +71,7 @@ curl -X POST "https://polza.ai/api/v2/images/generations" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-image-1",
+    "model": "openai/gpt-image-1.5",
     "prompt": "Космический пейзаж с планетами",
     "size": "1024x1024",
     "quality": "high"
@@ -82,12 +82,12 @@ curl -X POST "https://polza.ai/api/v2/images/generations" \
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://polza.ai/api/v1",
+    base_url="https://polza.ai/api/v2",
     api_key="YOUR_API_KEY"
 )
 
 response = client.images.generate(
-    model="gpt-image-1",
+    model="openai/gpt-image-1.5",
     prompt="Футуристический город на закате",
     size="1792x1024",
     quality="high"
@@ -132,7 +132,7 @@ print(response.data[0].url)
 {
   "id": "gen_abc123...",
   "status": "pending",
-  "model": "dall-e-3",
+  "model": "openai/gpt-image-1.5",
   "created": 1706123456
 }
 ```

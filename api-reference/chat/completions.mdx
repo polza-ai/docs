@@ -137,7 +137,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5-20250929",
+    model="anthropic/claude-sonnet-4.5",
     messages=[{"role": "user", "content": "Объясни квантовую механику"}]
 )
 
@@ -298,7 +298,7 @@ data: [DONE]
 
 ```json
 {
-  "model": "openai/o1-preview",
+  "model": "openai/o3",
   "messages": [{"role": "user", "content": "Реши: 2x + 5 = 13"}],
   "reasoning": {
     "effort": "high",

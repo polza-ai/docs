@@ -97,6 +97,7 @@ Gemini Omni 1.1 Flash — лёгкая модель генерации виде�
     {
       "model": "google/gemini-omni-1.1-flash",
       "input": {
+        "prompt": "Плавный переход между начальным и конечным кадрами",
         "first_frame_url": "https://example.com/start.png",
         "last_frame_url": "https://example.com/end.png",
         "aspect_ratio": "16:9",
@@ -133,9 +134,9 @@ Gemini Omni 1.1 Flash — лёгкая модель генерации виде�
 ## Пример запроса (cURL)
 
 ```bash
-curl -X POST "https://polza.ai/api/v1/media" \\
-  -H "Authorization: Bearer <POLZA...KEY>" \\
-  -H "Content-Type: application/json" \\
+curl -X POST "https://polza.ai/api/v1/media" \
+  -H "Authorization: Bearer <POLZA...KEY>" \
+  -H "Content-Type: application/json" \
   -d '{
     "model": "google/gemini-omni-1.1-flash",
     "input": {
