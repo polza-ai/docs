@@ -105,7 +105,7 @@ curl "https://polza.ai/api/v1/media/aig_abc123" \
 |--------|----------|
 | `pending` | В очереди |
 | `processing` | Генерация выполняется |
-| `completed` | Готово, URL результата в поле `output.url` |
+| `completed` | Готово, URL результата в поле `data[].url` (`data[0].url`) |
 | `failed` | Ошибка, описание в поле `error` |
 
 <Note>

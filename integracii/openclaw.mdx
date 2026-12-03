@@ -144,7 +144,7 @@ Polza.ai подключается к OpenClaw как **custom provider** чер�
             name: "GLM-5 Turbo"
           },
           {
-            id: "qwen/qwen3-coder-480b-a35b",
+            id: "qwen/qwen3-coder",
             name: "Qwen3 Coder 480B"
           }
         ]
@@ -170,7 +170,7 @@ Polza.ai подключается к OpenClaw как **custom provider** чер�
         "polza/z-ai/glm-5-turbo": {
           alias: "GLM"
         },
-        "polza/qwen/qwen3-coder-480b-a35b": {
+        "polza/qwen/qwen3-coder": {
           alias: "QwenCoder"
         }
       }
@@ -205,7 +205,7 @@ Polza.ai подключается к OpenClaw как **custom provider** чер�
 Или через CLI:
 
 ```bash
-openclaw models set polza/qwen/qwen3-coder-480b-a35b
+openclaw models set polza/qwen/qwen3-coder
 ```
 
 Список доступных моделей:
@@ -242,7 +242,7 @@ OpenClaw поддерживает автоматическое переключ�
 | Gemini 3.1 Flash Lite | `google/gemini-3.1-flash-lite-preview` | Экономичная модель для коротких ответов, суммаризации и простых вопросов |
 | Kimi K2.5 | `moonshotai/kimi-k2.5` | Кодинг и reasoning-задачи. MoE-архитектура, высокая скорость при низкой стоимости |
 | GLM-5 Turbo | `z-ai/glm-5-turbo` | Мультиязычные задачи (CN/EN), обработка длинного контекста, аналитика |
-| Qwen3 Coder 480B | `qwen/qwen3-coder-480b-a35b` | Специализированная модель для кодинга: 480B параметров, агентские сценарии, контекст до 256K токенов |
+| Qwen3 Coder 480B | `qwen/qwen3-coder` | Специализированная модель для кодинга: 480B параметров, агентские сценарии, контекст до 256K токенов |
 
 Актуальный список моделей: [polza.ai/models](https://polza.ai/models)
 
