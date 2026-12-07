@@ -1,0 +1,130 @@
+---
+title: Пресеты чата
+description: Как сохранить модель, инструкцию и параметры и применять их в Chat Completions
+icon: sliders
+---
+
+Пресет хранит настройки запроса на уровне организации. Создайте его один раз, чтобы несколько приложений могли использовать одну модель и инструкцию. Когда вы обновите пресет, следующие вызовы по той же ссылке будут использовать новые настройки.
+
+## Перед началом
+
+[Создайте служебный токен](/gaidy/mcp#создание-токена) в нужной организации. Выберите права `create:Preset` для создания пресета и `update:Preset` для его изменения. Для вызова чата используйте [API-ключ](/glavnoe/quickstart) той же организации.
+
+В примерах `POLZA_SERVICE_TOKEN` и `POLZA_API_KEY` — переменные окружения с этими двумя значениями.
+
+## 1. Создайте пресет
+
+Сохраните модель из [каталога](/api-reference/models/list), системную инструкцию и параметры генерации.
+
+```bash cURL
+curl -X POST "https://polza.ai/api/v1/presets" \
+  -H "Authorization: Bearer $POLZA_SERVICE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "slug": "code-reviewer-pro",
+    "model": "openai/gpt-4.1-nano",
+    "system_prompt": "Проверь изменение в коде. Назови один риск и предложи одну проверку.",
+    "temperature": 0.3,
+    "max_tokens": 150
+  }'
+```
+
+В ответе `201 Created` получите `id` и `slug`.
+
+```json
+{
+  "id": "fd31fa28-ad23-4572-9dc1-980c27bd4d21",
+  "slug": "code-reviewer-pro",
+  "model": "openai/gpt-4.1-nano",
+  "system_prompt": "Проверь изменение в коде. Назови один риск и предложи одну проверку.",
+  "temperature": 0.3,
+  "max_tokens": 150
+}
+```
+
+Используйте `slug` для читаемой ссылки или `id` (UUID) для ссылки, которая сохранится после переименования.
+
+## 2. Вызовите пресет в чате
+
+Передайте `preset` и сообщения в [Chat Completions](/api-reference/chat/completions). Если библиотека требует `model`, передайте в нём `@preset/<slug>`. В обоих случаях работают обычный ответ и потоковый режим `stream: true`.
+
+<CodeGroup>
+```bash cURL
+curl -X POST "https://polza.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $POLZA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "preset": "code-reviewer-pro",
+    "messages": [{"role": "user", "content": "Увеличили таймаут HTTP-запроса с 2 до 10 секунд."}]
+  }'
+```
+
+```python Python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://polza.ai/api/v1",
+    api_key=os.environ["POLZA_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model="@preset/code-reviewer-pro",
+    messages=[{"role": "user", "content": "Увеличили таймаут HTTP-запроса с 2 до 10 секунд."}],
+)
+
+print(response.choices[0].message.content)
+```
+</CodeGroup>
+
+API вернёт обычный объект Chat Completion. Поле `model` в ответе содержит модель, которая выполнила запрос, а `usage` — расход токенов и стоимость генерации.
+
+## 3. Измените настройки
+
+Передайте в `PATCH` только поля, которые хотите изменить. Чтобы сбросить необязательную настройку, передайте `null`.
+
+```bash cURL
+curl -X PATCH "https://polza.ai/api/v1/presets/code-reviewer-pro" \
+  -H "Authorization: Bearer $POLZA_SERVICE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "system_prompt": "Проверь изменение в коде. Начни с самого серьёзного риска.",
+    "temperature": null
+  }'
+```
+
+В ответе `200 OK` вернутся обновлённые настройки. Следующий вызов с `code-reviewer-pro` применит новую инструкцию, а температура будет определяться параметрами запроса или модели.
+
+## Переопределение настроек в одном запросе
+
+- Поля, переданные в запросе, имеют приоритет. Например, `temperature: 0` переопределяет сохранённую температуру, а `max_completion_tokens` — сохранённый `max_tokens`.
+- Обычный идентификатор в `model` вместе с полем `preset` выбирает другую модель для одного вызова. Если вы передали ссылки на пресеты в обоих полях, они должны указывать на один пресет.
+- Сообщение с ролью `system` или `developer` задаёт инструкцию для текущего запроса. В остальных случаях API добавит сохранённый `system_prompt`, в том числе при вызове с `prompt`.
+- Объект `provider` в запросе целиком заменяет сохранённую [настройку маршрута](/gaidy/provider-selection).
+- Дополнительные параметры из `extra_body` объединяются по ключам верхнего уровня. При совпадении действует значение из запроса. Доступные параметры зависят от модели и провайдера.
+
+В этом примере пресет по-прежнему задаёт модель и инструкцию, а лимит ответа и температура меняются на один вызов.
+
+```bash cURL
+curl -X POST "https://polza.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $POLZA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "preset": "code-reviewer-pro",
+    "messages": [{"role": "user", "content": "Добавили повтор запроса при временном сбое."}],
+    "temperature": 0,
+    "max_completion_tokens": 80
+  }'
+```
+
+<Note>
+Пресеты принадлежат организации. При генерации действуют права и ограничения API-ключа на итоговую модель. Если пресет удалён или принадлежит другой организации, API вернёт `404 Not Found`.
+</Note>
+
+## Справочник API
+
+- [Создать пресет](/api-reference/presets/create)
+- [Получить список](/api-reference/presets/list)
+- [Получить настройки](/api-reference/presets/get)
+- [Изменить пресет](/api-reference/presets/update)
+- [Удалить пресет](/api-reference/presets/delete)

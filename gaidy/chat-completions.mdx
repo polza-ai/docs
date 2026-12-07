@@ -22,7 +22,8 @@ POST https://polza.ai/api/v1/chat/completions
 
 | Параметр | Тип | Обязательный | Описание |
 |----------|-----|--------------|----------|
-| `model` | string | Да | ID модели (например, `openai/gpt-4o`) |
+| `model` | string | Если нет `preset` | ID модели (например, `openai/gpt-4o`) или ссылка `@preset/<slug>` |
+| `preset` | string | Если нет `model` | UUID или slug [пресета чата](/gaidy/chat-presets) |
 | `messages` | array | Да* | Массив сообщений диалога |
 | `prompt` | string | Да* | Текстовый промпт (альтернатива `messages`) |
 | `temperature` | number | Нет | Креативность ответа (0.0-2.0, по умолчанию 1.0) |
