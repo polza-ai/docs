@@ -320,7 +320,7 @@ vs = InMemoryVectorStore.from_texts(chunks, embedding=embeddings)
 from langchain_openai import ChatOpenAI
 
 fast = ChatOpenAI(
-    model="google/gemini-3.5-flash",
+    model="openai/gpt-4.1-mini",
     api_key="***",
     base_url="https://polza.ai/api/v1/",
     max_tokens=50,

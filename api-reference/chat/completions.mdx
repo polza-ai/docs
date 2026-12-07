@@ -301,11 +301,12 @@ data: [DONE]
   "model": "openai/o3",
   "messages": [{"role": "user", "content": "Реши: 2x + 5 = 13"}],
   "reasoning": {
-    "effort": "high",
-    "max_tokens": 1000
+    "effort": "high"
   }
 }
 ```
+
+`reasoning.effort` и `reasoning.max_tokens` нельзя указывать одновременно — выберите один способ управления рассуждениями.
 
 ### Параметры reasoning
 
