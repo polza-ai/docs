@@ -445,34 +445,6 @@
           "supportsAttachments": true,
           "supportsReasoning": true
         },
-        "aiesa/transcribe-fast": {
-          "id": "aiesa/transcribe-fast",
-          "name": "aiesa/transcribe-fast",
-          "supportsVision": true,
-          "supportsAttachments": true,
-          "supportsReasoning": true
-        },
-        "aiesa/transcribe": {
-          "id": "aiesa/transcribe",
-          "name": "aiesa/transcribe",
-          "supportsVision": true,
-          "supportsAttachments": true,
-          "supportsReasoning": true
-        },
-        "aiesa/aiesa-pro": {
-          "id": "aiesa/aiesa-pro",
-          "name": "aiesa/aiesa-pro",
-          "supportsVision": true,
-          "supportsAttachments": true,
-          "supportsReasoning": true
-        },
-        "aiesa/aiesa-mini": {
-          "id": "aiesa/aiesa-mini",
-          "name": "aiesa/aiesa-mini",
-          "supportsVision": true,
-          "supportsAttachments": true,
-          "supportsReasoning": true
-        },
         "z-ai/glm-5.2": {
           "id": "z-ai/glm-5.2",
           "name": "z-ai/glm-5.2",

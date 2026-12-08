@@ -114,13 +114,6 @@
                 ]
               },
               {
-                "group": "Аудио",
-                "icon": "volume-high",
-                "pages": [
-                  "gaidy/aiesa-transcribe"
-                ]
-              },
-              {
                 "group": "Музыка",
                 "icon": "music",
                 "pages": [
