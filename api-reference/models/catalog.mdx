@@ -39,28 +39,33 @@ curl "https://polza.ai/api/v1/models/catalog?inputModalities=image&type=chat&sor
 ```bash С пагинацией
 curl "https://polza.ai/api/v1/models/catalog?type=chat&page=2&limit=10"
 ```
+```bash Для примера ответа ниже
+curl "https://polza.ai/api/v1/models/catalog?search=claude-sonnet-4.6&type=chat&limit=1"
+```
 </CodeGroup>
 
 ## Ответ (200)
+
+Сокращённый пример ответа на последний запрос. Цены и `meta.total` могут измениться.
 
 ```json
 {
   "data": [
     {
-      "id": "anthropic/claude-3-5-sonnet",
-      "name": "Claude 3.5 Sonnet",
+      "id": "anthropic/claude-sonnet-4.6",
+      "name": "Anthropic: Claude Sonnet 4.6",
       "type": "chat",
-      "created": 1677652288,
+      "created": 1771676872,
       "architecture": {
-        "input_modalities": ["text", "image"],
+        "input_modalities": ["text", "image", "file"],
         "output_modalities": ["text"]
       },
       "top_provider": {
-        "context_length": 200000,
-        "max_completion_tokens": 8192,
+        "context_length": 1000000,
+        "max_completion_tokens": 128000,
         "pricing": {
-          "prompt_per_million": "0.27",
-          "completion_per_million": "1.35",
+          "prompt_per_million": "366.29460000",
+          "completion_per_million": "1831.47300000",
           "currency": "RUB"
         }
       }
@@ -68,9 +73,9 @@ curl "https://polza.ai/api/v1/models/catalog?type=chat&page=2&limit=10"
   ],
   "meta": {
     "page": 1,
-    "limit": 20,
-    "total": 150,
-    "totalPages": 8
+    "limit": 1,
+    "total": 14,
+    "totalPages": 14
   }
 }
 ```

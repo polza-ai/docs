@@ -601,7 +601,7 @@ for await (const chunk of stream) {
     `POST /v1beta/models/{model}:generateContent` (и `:streamGenerateContent`). Инструмент передаётся полем `polzaServerTool`, параметры — рядом с `type`:
 
     ```bash
-    curl -X POST "https://polza.ai/api/v1beta/models/google/gemini-2.5-flash:generateContent" \
+    curl -X POST "https://polza.ai/api/v1beta/models/google/gemini-3.1-pro-preview:generateContent" \
       -H "x-goog-api-key: <POLZA_AI_API_KEY>" \
       -H "Content-Type: application/json" \
       -d '{

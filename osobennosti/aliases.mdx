@@ -42,7 +42,7 @@ icon: microchip
 ```text
 minimax/minimax-m2.5@reasoning_effort=high
 minimax/minimax-m2.5@allow_fallbacks=false
-anthropic/claude-opus-4-6@provider=Amazon Bedrock
+anthropic/claude-opus-4.6@provider=Amazon Bedrock
 minimax/minimax-m2.5@provider=DeepInfra&reasoning_effort=high&allow_fallbacks=false
 ```
 
@@ -63,7 +63,7 @@ minimax/minimax-m2.5@provider=DeepInfra&reasoning_effort=high&allow_fallbacks=fa
 `provider` работает так же, как обычное поле `provider.only` — передавайте тот же идентификатор, который у вас уже работает в `provider.only`.
 
 ```text
-anthropic/claude-opus-4-6@provider=Amazon Bedrock
+anthropic/claude-opus-4.6@provider=Amazon Bedrock
 ```
 
 ### reasoning_effort
@@ -124,7 +124,7 @@ curl -X POST https://polza.ai/api/v2/messages \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "anthropic/claude-opus-4-6@allow_fallbacks=false",
+    "model": "anthropic/claude-opus-4.6@allow_fallbacks=false",
     "messages": [
       { "role": "user", "content": "Ответь одним словом: ок" }
     ]

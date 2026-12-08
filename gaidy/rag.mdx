@@ -290,7 +290,7 @@ async def judge_async(query: str, candidates: list[str], top_n: int = 3) -> list
             f"{BASE}/chat/completions",
             headers={"Authorization": f"Bearer {KEY}"},
             json={
-                "model": "google/gemini-2.5-flash",
+                "model": "openai/gpt-4.1-mini",
                 "messages": [{"role": "user", "content": prompt}],
                 "max_tokens": 300,
                 "temperature": 0,
@@ -368,15 +368,18 @@ matches = retrieve_with_filter(query_vec, CHUNKS, doc_vecs, section="Введе�
 Один и тот же вопрос можно задать тремя способами: «Как вернуть деньги?», «Возврат средств», «Как отменить заказ и получить refund?». Каждая переформулировка находит разные чанки. Multi-query расширяет покрытие:
 
 ```python
+import json
+import re
+
 def multi_query_expand(query: str) -> list[str]:
     """Просим LLM сгенерировать 3 переформулировки запроса."""
     resp = client.chat.completions.create(
-        model="google/gemini-2.5-flash",
+        model="openai/gpt-4.1-mini",
         messages=[{
             "role": "user",
             "content": (
                 f"Переформулируй вопрос 3 разными способами, сохраняя смысл. "
-                f"Верни JSON-массив строк: ["...", "...", "..."]\n\n"
+                f'Верни JSON-массив строк: ["...", "...", "..."]\n\n'
                 f"Вопрос: {query}"
             ),
         }],
@@ -504,7 +507,7 @@ print(resp.choices[0].message.content)
 print(f"\nСтоимость: {resp.usage.cost_rub} ₽")
 ```
 
-Реальный прогон этого скрипта выдаёт структурированный ответ Claude со ссылками `[1]`, `[2]`, `[3]`. Стоимость одного шага 4 (Claude Sonnet) — порядка `0.2–0.5 ₽` для 7 чанков; для крупных баз с большим контекстом — до `0.9–1.5 ₽` за запрос. Judge на Gemini добавляет ещё `~0.02 ₽`. Embed запроса — `~0.0001 ₽`. Полный pipeline — обычно в пределах `1 ₽`.
+Реальный прогон этого скрипта выдаёт структурированный ответ Claude со ссылками `[1]`, `[2]`, `[3]`. Стоимость одного шага 4 (Claude Sonnet) — порядка `0.2–0.5 ₽` для 7 чанков; для крупных баз с большим контекстом — до `0.9–1.5 ₽` за запрос. Judge на DeepSeek добавляет отдельный платный вызов; стоимость зависит от числа кандидатов. Embed запроса — `~0.0001 ₽`. Полный pipeline — обычно в пределах `1 ₽`.
 
 ## Нарезка документов
 
@@ -570,10 +573,10 @@ chunks = splitter.split_text(long_doc)
   </Accordion>
 
   <Accordion title="Judge выдаёт невалидный JSON или текст с пояснениями">
-    `google/gemini-2.5-flash` часто оборачивает JSON в ``` ```json ... ``` ```. Решения:
+    `openai/gpt-4.1-mini` может оборачивать JSON в ``` ```json ... ``` ```. Решения:
     * Переключиться на `deepseek/deepseek-v4-flash-0731` — возвращает чистый JSON без обёрток (рекомендуется, см. шаг 3 выше)
-    * Regex strip (см. `judge_rerank` выше) — fallback для Gemini
-    * `response_format={"type": "json_object"}` работает только для Gemini через Polza. Claude этот параметр игнорирует
+    * Regex strip (см. `judge_rerank` выше) — если JSON обёрнут в markdown
+    * `response_format={"type": "json_object"}` здесь не подходит: пример ожидает массив, а этот режим требует объект
     * `PydanticOutputParser` из `langchain-core` для продакшена
   </Accordion>
 

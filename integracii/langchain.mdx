@@ -320,7 +320,7 @@ vs = InMemoryVectorStore.from_texts(chunks, embedding=embeddings)
 from langchain_openai import ChatOpenAI
 
 fast = ChatOpenAI(
-    model="google/gemini-2.5-flash",
+    model="openai/gpt-4.1-mini",
     api_key="***",
     base_url="https://polza.ai/api/v1/",
     max_tokens=50,
@@ -339,7 +339,7 @@ response = smart.invoke(f"Напиши вежливый ответ клиент�
 print(response.content)
 ```
 
-Gemini 2.5 Flash стоит дёшево и быстро классифицирует, Claude Sonnet 4.6 генерирует финальный ответ — на длинном потоке экономия ×5–10×.
+GPT-4.1 mini классифицирует обращение, а Claude Sonnet 4.6 формирует ответ с учётом категории. Пример выполняет два запроса на каждое обращение.
 
 ## Polza-специфика
 
