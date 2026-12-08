@@ -40,6 +40,7 @@
               "gaidy/getting-started",
               "gaidy/models",
               "gaidy/chat-completions",
+              "gaidy/chat-presets",
               "gaidy/media-input"
             ]
           },
@@ -179,6 +180,16 @@
             "pages": [
               "api-reference/chat/completions",
               "api-reference/responses/create"
+            ]
+          },
+          {
+            "group": "Пресеты чата",
+            "pages": [
+              "api-reference/presets/create",
+              "api-reference/presets/list",
+              "api-reference/presets/get",
+              "api-reference/presets/update",
+              "api-reference/presets/delete"
             ]
           },
           {
