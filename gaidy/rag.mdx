@@ -368,6 +368,9 @@ matches = retrieve_with_filter(query_vec, CHUNKS, doc_vecs, section="Введе�
 Один и тот же вопрос можно задать тремя способами: «Как вернуть деньги?», «Возврат средств», «Как отменить заказ и получить refund?». Каждая переформулировка находит разные чанки. Multi-query расширяет покрытие:
 
 ```python
+import json
+import re
+
 def multi_query_expand(query: str) -> list[str]:
     """Просим LLM сгенерировать 3 переформулировки запроса."""
     resp = client.chat.completions.create(
